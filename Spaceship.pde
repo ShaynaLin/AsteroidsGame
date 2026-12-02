@@ -1,5 +1,6 @@
-public class Spaceship extends Floater {   
-   //your code here
+public class Spaceship extends Floater {
+  
+  
   public Spaceship() {
     corners = 3;
     xCorners = new int[]{-8, 16, -8, -2};
@@ -7,8 +8,8 @@ public class Spaceship extends Floater {
     myColor = color(255);
     myCenterX = 250;
     myCenterY = 250;
-    myXspeed =0;
-    myYspeed =0;
+    myXspeed = 0;
+    myYspeed = 0;
     myPointDirection = 0;
   }
 
@@ -19,5 +20,15 @@ public class Spaceship extends Floater {
     myCenterX = Math.random()*400;
     myCenterY = Math.random()*400;
     myPointDirection = Math.random()*360;
+  }
+
+
+  public double getX() {
+    return myCenterX;
+  }
+
+
+  public double getY() {
+    return myCenterY;
   }
 }
