@@ -1,6 +1,7 @@
 // Variable declarations
-private Spaceship bob;
 private ArrayList<Asteroid> rocks;
+private ArrayList<Bullet> shots = new ArrayList<Bullet>();
+private Spaceship bob;
 private Star[] nightSky = new Star[200];
 
 
@@ -25,15 +26,32 @@ public void draw() {
   bob.move();
   bob.show();
   
+  
+  for (int i = 0; i < shots.size(); i++) {
+  shots.get(i).move();
+  shots.get(i).show();
+  }
+
 
   for (int i = 0; i < rocks.size(); i++)  {
     rocks.get(i).move();
     rocks.get(i).show();
-    float d = dist((float)bob.getX(),(float)bob.getY(), (float)rocks.get(i).getX(), (float)rocks.get(i).getY());
-    if (d < 20) {
-    rocks.remove(i);
+  float dShip = dist((float)bob.getX(), (float)bob.getY(), (float)rocks.get(i).getX(), (float)rocks.get(i).getY());
+    if (dShip < 20) {
+      rocks.remove(i);
+    }
+    
+    for (int j = 0; j < shots.size(); j++) {
+      float dBullet = dist((float)shots.get(j).getX(), (float)shots.get(j).getY(), (float)rocks.get(i).getX(), (float)rocks.get(i).getY());
+      if (dBullet < 20) {
+        rocks.remove(i);
+        shots.remove(j);
+        break;
+    
+    
     }
   }
+}
 }
 
 
@@ -49,5 +67,8 @@ public void keyPressed() {
   }
   if (key == 'e') {
     bob.hyperspace();
+  }
+  if(key == ' '){
+    shots.add(new Bullet(bob));
   }
 }
